@@ -1,0 +1,22 @@
+{
+  "name": "ai-engineering-week-1-assignments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 1 AI Engineering assignments: six Express backends on Gemini, LangChain and Tavily",
+  "type": "module",
+  "workspaces": [
+    "01-customer-support",
+    "02-interview-evaluator",
+    "03-career-research",
+    "04-university-helpdesk",
+    "05-expense-assistant",
+    "06-shopping-advisor"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces",
+    "acceptance": "node scripts/acceptance-all.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
