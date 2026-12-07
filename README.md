@@ -53,6 +53,15 @@ npm test                     # all six suites, no API key needed
 npm test -w 04-university-helpdesk
 ```
 
+| Assignment | Tests | What they cover |
+| --- | ---: | --- |
+| 01 | 21 | validation, prompt sections, HTTP contract (200/400/502/404, malformed JSON) |
+| 02 | 36 | validation incl. bonus `referenceAnswer`, rubric/format prompt, evaluator with a fake model, HTTP contract |
+| 03 | 24 | validation incl. bonus `weeksAvailable`, profile message, agent wiring with a fake search tool, HTTP contract |
+| 04 | 27 | lookup, tool + Zod rejection, final-text extraction, agent wiring, HTTP contract |
+| 05 | 39 | all reference values, four tools + bonus `add_expense`, multi-tool agent turn, authorization flag, HTTP contract |
+| 06 | 44 | catalogue rules (inclusive price, RAM, stock), four tools, agent uses no search for store lookups, HTTP contract |
+
 The AI call is injected into every Express app, so validation, the 400/502 paths and the
 response contract are tested without network access. Agent wiring (tool selection, tool
 execution, final-text extraction) is tested with LangChain's `FakeToolCallingModel`; business

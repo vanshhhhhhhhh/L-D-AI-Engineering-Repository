@@ -61,7 +61,7 @@ and sources.
 | `src/llm.js` | Reusable `ChatGoogle` model, `extractFinalText`, tool-trace logging |
 | `src/agent.js` | `createAgent` with the search tool and the research system prompt; `askAgent` returns final text only |
 | `src/app.js` | Express route, 400/502 handling, JSON error middleware |
-| `src/server.js` | Entry point (model created with `maxOutputTokens` 2048 because the answer is long) |
+| `src/server.js` | Entry point (model created with `maxOutputTokens` 3072 because the answer is long) |
 
 The system prompt (`src/agent.js`) enforces the brief's rules: at least one search combining
 role, location and the current year before any market claim; prefer recent credible postings
