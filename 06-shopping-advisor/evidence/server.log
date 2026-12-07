@@ -1,0 +1,59 @@
+Shopping advisor agent listening on http://localhost:18086
+Model: gemini-3.5-flash-lite (API keys loaded, not printed)
+Tools: search_product, filter_products, check_stock, calculate_bundle_price, tavily_search
+POST /shopping/chat  { prompt }
+[tool] search_product called with {"productName":"MacBook Air"}
+[tool] search_product -> MacBook Air INR 90000, stock 3
+[agent] tool call 1: search_product({"productName":"MacBook Air"}) -> {"found":true,"product":{"id":3,"name":"MacBook Air","category":"laptop","price":90000,"stock":3,"ram":"16GB","inStock":true,"currency":"INR"}}
+[tool] filter_products called with {"category":"laptop","maxPrice":60000}
+[tool] filter_products -> 3 match(es): Lenovo IdeaPad, ASUS Vivobook, Dell Inspiron (out of stock)
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[agent] tool call 1: filter_products({"category":"laptop","maxPrice":60000}) -> {"category":"laptop","maxPrice":60000,"currency":"INR","matches":[{"id":1,"name":"Lenovo IdeaPad","price":45000,"stock":8,"inStock":true,"ram":"8GB"},{"id":2,"name":"ASUS Vivobook","price":55000,"stoc…
+[tool] check_stock called with {"productName":"Dell Inspiron"}
+[tool] check_stock -> Dell Inspiron: out of stock (0)
+[agent] tool call 1: check_stock({"productName":"Dell Inspiron"}) -> {"found":true,"name":"Dell Inspiron","stock":0,"inStock":false,"availability":"out of stock"}
+[tool] filter_products called with {"category":"laptop","maxPrice":60000,"minRamGB":16}
+[tool] filter_products -> 2 match(es): ASUS Vivobook, Dell Inspiron (out of stock)
+[agent] tool call 1: filter_products({"maxPrice":60000,"minRamGB":16,"category":"laptop"}) -> {"category":"laptop","maxPrice":60000,"minRamGB":16,"currency":"INR","matches":[{"id":2,"name":"ASUS Vivobook","price":55000,"stock":5,"inStock":true,"ram":"16GB"},{"id":4,"name":"Dell Inspiron","pric…
+[tool] filter_products called with {"category":"laptop","maxPrice":60000,"minRamGB":16}
+[tool] filter_products -> 2 match(es): ASUS Vivobook, Dell Inspiron (out of stock)
+[agent] tool call 1: filter_products({"maxPrice":60000,"category":"laptop","minRamGB":16}) -> {"category":"laptop","maxPrice":60000,"minRamGB":16,"currency":"INR","matches":[{"id":2,"name":"ASUS Vivobook","price":55000,"stock":5,"inStock":true,"ram":"16GB"},{"id":4,"name":"Dell Inspiron","pric…
+[tool] search_product called with {"productName":"ASUS Vivobook"}
+[tool] search_product -> ASUS Vivobook INR 55000, stock 5
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[agent] tool call 1: search_product({"productName":"ASUS Vivobook"}) -> {"found":true,"product":{"id":2,"name":"ASUS Vivobook","category":"laptop","price":55000,"stock":5,"ram":"16GB","inStock":true,"currency":"INR"}}
+[agent] tool call 2: tavily_search({"query":"ASUS Vivobook price online India"}) -> {"query":"ASUS Vivobook price online India","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://www.cashkr.com/articles/asus-zenbook-and-vivobook-price-in-india","title":"A…
+[tool] filter_products called with {"category":"laptop","maxPrice":60000}
+[tool] filter_products -> 3 match(es): Lenovo IdeaPad, ASUS Vivobook, Dell Inspiron (out of stock)
+[tool] filter_products called with {"category":"accessories","maxPrice":60000}
+[tool] filter_products -> 2 match(es): Logitech Mouse, Mechanical Keyboard
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[tool] calculate_bundle_price called with {"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"productName":"Logitech Mouse","quantity":1}],"budget":60000}
+[tool] calculate_bundle_price -> total INR 46500 (budget 60000, within)
+[tool] calculate_bundle_price called with {"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}],"budget":60000}
+[tool] calculate_bundle_price -> total INR 48500 (budget 60000, within)
+[tool] calculate_bundle_price called with {"items":[{"productName":"ASUS Vivobook","quantity":1},{"productName":"Logitech Mouse","quantity":1}],"budget":60000}
+[tool] calculate_bundle_price -> total INR 56500 (budget 60000, within)
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[agent] tool call 1: filter_products({"category":"laptop","maxPrice":60000}) -> {"category":"laptop","maxPrice":60000,"currency":"INR","matches":[{"id":1,"name":"Lenovo IdeaPad","price":45000,"stock":8,"inStock":true,"ram":"8GB"},{"id":2,"name":"ASUS Vivobook","price":55000,"stoc…
+[agent] tool call 2: filter_products({"category":"accessories","maxPrice":60000}) -> {"category":"accessories","maxPrice":60000,"currency":"INR","matches":[{"id":5,"name":"Logitech Mouse","price":1500,"stock":20,"inStock":true},{"id":6,"name":"Mechanical Keyboard","price":3500,"stock"…
+[agent] tool call 3: calculate_bundle_price({"budget":60000,"items":[{"quantity":1,"productName":"Lenovo IdeaPad"},{"productName":"Logitech Mouse","quantity":1}]}) -> {"lines":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"inStock":true,"stock":8},{"name":"Logitech Mouse","unitPrice":1500,"quantity":1,"lineTotal":1500,"inStock":true,"st…
+[agent] tool call 4: calculate_bundle_price({"budget":60000,"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}]}) -> {"lines":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"inStock":true,"stock":8},{"name":"Mechanical Keyboard","unitPrice":3500,"quantity":1,"lineTotal":3500,"inStock":tru…
+[agent] tool call 5: calculate_bundle_price({"budget":60000,"items":[{"productName":"ASUS Vivobook","quantity":1},{"productName":"Logitech Mouse","quantity":1}]}) -> {"lines":[{"name":"ASUS Vivobook","unitPrice":55000,"quantity":1,"lineTotal":55000,"inStock":true,"stock":5},{"name":"Logitech Mouse","unitPrice":1500,"quantity":1,"lineTotal":1500,"inStock":true,"sto…
+[tool] search_product called with {"productName":"ASUS Vivobook"}
+[tool] search_product -> ASUS Vivobook INR 55000, stock 5
+[tool] search_product called with {"productName":"Logitech Mouse"}
+[tool] search_product -> Logitech Mouse INR 1500, stock 20
+[tool] search_product called with {"productName":"Mechanical Keyboard"}
+[tool] search_product -> Mechanical Keyboard INR 3500, stock 12
+[tool] calculate_bundle_price called with {"items":[{"productName":"ASUS Vivobook","quantity":1},{"productName":"Logitech Mouse","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}],"budget":65000}
+[tool] calculate_bundle_price -> total INR 60000 (budget 65000, within)
+[agent] tool call 1: search_product({"productName":"ASUS Vivobook"}) -> {"found":true,"product":{"id":2,"name":"ASUS Vivobook","category":"laptop","price":55000,"stock":5,"ram":"16GB","inStock":true,"currency":"INR"}}
+[agent] tool call 2: search_product({"productName":"Logitech Mouse"}) -> {"found":true,"product":{"id":5,"name":"Logitech Mouse","category":"accessories","price":1500,"stock":20,"inStock":true,"currency":"INR"}}
+[agent] tool call 3: search_product({"productName":"Mechanical Keyboard"}) -> {"found":true,"product":{"id":6,"name":"Mechanical Keyboard","category":"accessories","price":3500,"stock":12,"inStock":true,"currency":"INR"}}
+[agent] tool call 4: calculate_bundle_price({"items":[{"quantity":1,"productName":"ASUS Vivobook"},{"productName":"Logitech Mouse","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}],"budget":65000}) -> {"lines":[{"name":"ASUS Vivobook","unitPrice":55000,"quantity":1,"lineTotal":55000,"inStock":true,"stock":5},{"name":"Logitech Mouse","unitPrice":1500,"quantity":1,"lineTotal":1500,"inStock":true,"sto…
+[agent] no tools were called

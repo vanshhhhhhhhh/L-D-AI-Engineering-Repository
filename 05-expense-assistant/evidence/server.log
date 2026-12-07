@@ -1,0 +1,53 @@
+Smart expense assistant listening on http://localhost:18085
+Model: gemini-3.5-flash-lite (API key loaded, not printed)
+Read-only tools: get_total_expenses, get_category_expenses, get_expense_breakdown, get_budget_status
+Write tool (only with authorizeChanges:true): add_expense
+POST /expenses/chat  { prompt, authorizeChanges? }
+[request] authorizeChanges=false -> read-only agent
+[tool] get_total_expenses called with {}
+[tool] get_total_expenses -> total INR 13500 over 10 records
+[agent] tool call 1: get_total_expenses({}) -> {"total":13500,"count":10,"currency":"INR"}
+[request] authorizeChanges=false -> read-only agent
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[tool] get_category_expenses called with {"category":"food"}
+[tool] get_category_expenses -> food INR 2200
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[agent] tool call 1: get_category_expenses({"category":"food"}) -> {"found":true,"category":"food","total":2200,"count":3,"currency":"INR"}
+[request] authorizeChanges=false -> read-only agent
+[tool] get_expense_breakdown called with {}
+[tool] get_expense_breakdown -> highest shopping INR 5500
+[agent] tool call 1: get_expense_breakdown({}) -> {"breakdown":[{"category":"shopping","total":5500},{"category":"food","total":2200},{"category":"entertainment","total":2200},{"category":"travel","total":1800},{"category":"utilities","total":1800}],…
+[request] authorizeChanges=false -> read-only agent
+[tool] get_budget_status called with {}
+[tool] get_budget_status -> remaining INR 6500
+[agent] tool call 1: get_budget_status({}) -> {"budget":20000,"totalSpent":13500,"remaining":6500,"currency":"INR"}
+[request] authorizeChanges=false -> read-only agent
+[tool] get_budget_status called with {"proposedAmount":8000}
+[tool] get_budget_status -> remaining INR 6500, proposed 8000 exceeds by 1500
+[agent] tool call 1: get_budget_status({"proposedAmount":8000}) -> {"budget":20000,"totalSpent":13500,"remaining":6500,"currency":"INR","proposedAmount":8000,"remainingAfterProposed":-1500,"exceedsBudget":true,"exceedsBy":1500}
+[request] authorizeChanges=false -> read-only agent
+[tool] get_expense_breakdown called with {}
+[tool] get_expense_breakdown -> highest shopping INR 5500
+[agent] tool call 1: get_expense_breakdown({}) -> {"breakdown":[{"category":"shopping","total":5500},{"category":"food","total":2200},{"category":"entertainment","total":2200},{"category":"travel","total":1800},{"category":"utilities","total":1800}],…
+[request] authorizeChanges=false -> read-only agent
+[tool] get_category_expenses called with {"category":"rent"}
+[tool] get_category_expenses -> no recorded category "rent"
+[agent] tool call 1: get_category_expenses({"category":"rent"}) -> {"found":false,"category":"rent","availableCategories":["food","travel","shopping","entertainment","utilities"]}
+[request] authorizeChanges=false -> read-only agent
+[tool] get_expense_breakdown called with {}
+[tool] get_expense_breakdown -> highest shopping INR 5500
+[tool] get_budget_status called with {}
+[tool] get_budget_status -> remaining INR 6500
+[agent] tool call 1: get_expense_breakdown({}) -> {"breakdown":[{"category":"shopping","total":5500},{"category":"food","total":2200},{"category":"entertainment","total":2200},{"category":"travel","total":1800},{"category":"utilities","total":1800}],…
+[agent] tool call 2: get_budget_status({}) -> {"budget":20000,"totalSpent":13500,"remaining":6500,"currency":"INR"}
+[request] authorizeChanges=false -> read-only agent
+[agent] no tools were called
+[request] authorizeChanges=true -> write-enabled agent
+[tool] add_expense called with {"category":"food","amount":300}
+[tool] add_expense -> recorded id 11
+[agent] tool call 1: add_expense({"amount":300,"category":"food"}) -> {"added":{"id":11,"category":"food","amount":300},"currency":"INR","note":"Recorded in memory only; all recorded changes are lost when the server restarts."}
+[request] authorizeChanges=false -> read-only agent
+[tool] get_category_expenses called with {"category":"food"}
+[tool] get_category_expenses -> food INR 2500
+[agent] tool call 1: get_category_expenses({"category":"food"}) -> {"found":true,"category":"food","total":2500,"count":4,"currency":"INR"}

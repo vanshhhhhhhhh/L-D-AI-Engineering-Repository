@@ -1,0 +1,3 @@
+Customer support assistant listening on http://localhost:18081
+Model: gemini-3.5-flash-lite (API key loaded, not printed)
+POST /support/reply  { customerName, complaint, tone }

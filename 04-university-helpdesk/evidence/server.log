@@ -1,0 +1,28 @@
+University helpdesk agent listening on http://localhost:18084
+Model: gemini-3.5-flash-lite (API key loaded, not printed). Tool: get_university_information
+POST /helpdesk/chat  { prompt }
+[tool] get_university_information called with topic="library"
+[tool] get_university_information -> found "library"
+[agent] tool call 1: get_university_information({"topic":"library"}) -> {"found":true,"topic":"library","information":"The library is open from 8 AM to 10 PM."}
+[tool] get_university_information called with topic="fees"
+[tool] get_university_information -> found "fees"
+[agent] tool call 1: get_university_information({"topic":"fees"}) -> {"found":true,"topic":"fees","information":"The semester fee payment deadline is December 5."}
+[tool] get_university_information called with topic="attendance"
+[tool] get_university_information -> found "attendance"
+[agent] tool call 1: get_university_information({"topic":"attendance"}) -> {"found":true,"topic":"attendance","information":"Students must maintain a minimum attendance of 75%."}
+[tool] get_university_information called with topic="examination"
+[tool] get_university_information -> found "examination"
+[tool] get_university_information called with topic="fees"
+[tool] get_university_information -> found "fees"
+[agent] tool call 1: get_university_information({"topic":"examination"}) -> {"found":true,"topic":"examination","information":"End-term examinations begin on December 15."}
+[agent] tool call 2: get_university_information({"topic":"fees"}) -> {"found":true,"topic":"fees","information":"The semester fee payment deadline is December 5."}
+[agent] no tools were called
+[tool] get_university_information called with topic="scholarship"
+[tool] get_university_information -> found "scholarship"
+[agent] tool call 1: get_university_information({"topic":"scholarship"}) -> {"found":true,"topic":"scholarship","information":"Students with a CGPA above 9 are eligible to apply for a merit scholarship."}
+[tool] get_university_information called with topic="library"
+[tool] get_university_information -> found "library"
+[agent] tool call 1: get_university_information({"topic":"library"}) -> {"found":true,"topic":"library","information":"The library is open from 8 AM to 10 PM."}
+[tool] get_university_information called with topic="assignments"
+[tool] get_university_information -> found "assignments"
+[agent] tool call 1: get_university_information({"topic":"assignments"}) -> {"found":true,"topic":"assignments","information":"Late submissions carry a penalty of 10% per day."}

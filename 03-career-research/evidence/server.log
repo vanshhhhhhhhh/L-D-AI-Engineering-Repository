@@ -1,0 +1,17 @@
+Career research assistant listening on http://localhost:18083
+Model: gemini-3.5-flash-lite (API keys loaded, not printed). Tool: tavily_search
+POST /career/analyze  { targetRole, currentSkills[], experienceLevel, location, weeksAvailable? }
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[agent] tool call 1: tavily_search({"query":"Frontend Developer job requirements India 2026"}) -> {"query":"Frontend Developer job requirements India 2026","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://www.placement-officer.com/2026/09/data-eminence-hiring-fronten…
+[agent] tool call 1: tavily_search({"query":"Backend Developer job requirements India 2026"}) -> {"query":"Backend Developer job requirements India 2026","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://www.hire22.ai/hr-trendz/backend-developer-job-description","tit…
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[agent] tool call 1: tavily_search({"query":"AI Engineer job requirements India 2026"}) -> {"query":"AI Engineer job requirements India 2026","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://www.kaam.work/blog/do-you-need-a-computer-science-degree-to-get-hired…
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[llm] transient upstream error (503), retrying: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try
+[agent] tool call 1: tavily_search({"query":"Backend Developer job requirements Germany 2026"}) -> {"query":"Backend Developer job requirements Germany 2026","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://www.9am.works/jobs/cx-2026-developer-backend-job_westhouse_18…
+[agent] tool call 1: tavily_search({"query":"Data Analyst job requirements India 2026"}) -> {"query":"Data Analyst job requirements India 2026","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://www.hire22.ai/hr-trendz/data-analyst-job-description","title":"Data …
