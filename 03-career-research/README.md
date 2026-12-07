@@ -92,7 +92,7 @@ evidence.
 ## Tests and evidence
 
 ```bash
-npm test             # 24 tests: validation (incl. empty skills, bad skills, weeksAvailable),
+npm test             # 29 tests: validation (incl. empty skills, bad skills, weeksAvailable),
                      # profile formatting, system prompt rules, agent wiring with langchain's
                      # FakeToolCallingModel and a fake search tool, HTTP behaviour
 npm run acceptance   # needs real keys: runs the 8 acceptance scenarios, writes evidence/

@@ -77,7 +77,7 @@ is omitted entirely when the field is absent.
 ## Tests and evidence
 
 ```bash
-npm test             # 36 tests: validation, prompt construction, evaluator with a fake model,
+npm test             # 41 tests: validation, prompt construction, evaluator with a fake model,
                      # HTTP behaviour (no API key needed)
 npm run acceptance   # needs a real key: runs 9 acceptance scenarios, writes evidence/
 ```

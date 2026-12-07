@@ -95,7 +95,7 @@ comparison it shows the internal lookup followed by `tavily_search(...)`.
 ## Tests and evidence
 
 ```bash
-npm test             # 44 tests: catalogue rules, tool schemas (incl. Zod rejections),
+npm test             # 49 tests: catalogue rules, tool schemas (incl. Zod rejections),
                      # text extraction, agent wiring with FakeToolCallingModel, HTTP behaviour
 npm run acceptance   # needs real keys: runs the 10 acceptance prompts, writes evidence/
 ```

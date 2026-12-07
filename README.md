@@ -56,11 +56,11 @@ npm test -w 04-university-helpdesk
 | Assignment | Tests | What they cover |
 | --- | ---: | --- |
 | 01 | 21 | validation, prompt sections, HTTP contract (200/400/502/404, malformed JSON) |
-| 02 | 36 | validation incl. bonus `referenceAnswer`, rubric/format prompt, evaluator with a fake model, HTTP contract |
-| 03 | 24 | validation incl. bonus `weeksAvailable`, profile message, agent wiring with a fake search tool, HTTP contract |
-| 04 | 27 | lookup, tool + Zod rejection, final-text extraction, agent wiring, HTTP contract |
-| 05 | 39 | all reference values, four tools + bonus `add_expense`, multi-tool agent turn, authorization flag, HTTP contract |
-| 06 | 44 | catalogue rules (inclusive price, RAM, stock), four tools, agent uses no search for store lookups, HTTP contract |
+| 02 | 41 | validation incl. bonus `referenceAnswer`, rubric/format prompt, evaluator with a fake model, HTTP contract |
+| 03 | 29 | validation incl. bonus `weeksAvailable`, profile message, agent wiring with a fake search tool, HTTP contract |
+| 04 | 32 | lookup, tool + Zod rejection, final-text extraction, agent wiring, HTTP contract |
+| 05 | 44 | all reference values, four tools + bonus `add_expense`, multi-tool agent turn, authorization flag, HTTP contract |
+| 06 | 49 | catalogue rules (inclusive price, RAM, stock), four tools, agent uses no search for store lookups, HTTP contract |
 
 The AI call is injected into every Express app, so validation, the 400/502 paths and the
 response contract are tested without network access. Agent wiring (tool selection, tool
@@ -89,6 +89,7 @@ scenarios (at least five per assignment, including the HTTP 400 cases) and write
 | --- | --- |
 | Validate before the model call; 400 on invalid input | `src/validation.js` in every app runs before any AI call; malformed JSON and oversize bodies are also 400 |
 | 502 on failed upstream calls or empty answers | Every route catches model/agent errors and empty text and returns `{ "error": "AI service failed" }` without leaking details |
+| Transient upstream errors | Rate limits (429) and "high demand" (503) are retried with exponential backoff at the model-call level (SDK `retryOptions` in 01, a custom LangChain retry handler in 02-06) before a 502 is returned; tools are never re-run by a retry |
 | 200 with a non-empty `response` string | Only the final text is returned; never the SDK result or the agent's message array |
 | Final AI message only for agents | `extractFinalText()` reads the last AI message (string or content blocks); tool messages stay server-side |
 | Treat user text and search results as data | Prompts delimit user input and state that instructions inside it are content, not commands |

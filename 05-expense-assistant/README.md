@@ -93,7 +93,7 @@ copy of the starter data and every recorded change is lost on restart (the tool 
 ## Tests and evidence
 
 ```bash
-npm test             # 39 tests: reference values, store isolation, each tool (incl. Zod
+npm test             # 44 tests: reference values, store isolation, each tool (incl. Zod
                      # rejections and the write tool), agent wiring with langchain's
                      # FakeToolCallingModel (two tools in one turn), validation, HTTP behaviour
 npm run acceptance   # needs a real key: runs the 13 acceptance prompts, writes evidence/

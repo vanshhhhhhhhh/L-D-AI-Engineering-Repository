@@ -73,7 +73,7 @@ unknown topics as unavailable, and never to invent consequences or guarantees.
 ## Tests and evidence
 
 ```bash
-npm test             # 27 tests: lookup, tool (incl. Zod rejection), text extraction,
+npm test             # 32 tests: lookup, tool (incl. Zod rejection), text extraction,
                      # agent wiring with langchain's FakeToolCallingModel, HTTP behaviour
 npm run acceptance   # needs a real key: runs the 9 acceptance prompts, writes evidence/
 ```

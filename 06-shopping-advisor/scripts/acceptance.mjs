@@ -14,6 +14,8 @@ import { fileURLToPath } from "node:url";
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const evidenceDir = path.join(appDir, "evidence");
 const PORT = 18086;
+// Pause between scenarios so a free-tier key stays under its per-minute request limit.
+const PAUSE_MS = Number(process.env.ACCEPTANCE_PAUSE_MS ?? 3000);
 const BASE = `http://127.0.0.1:${PORT}`;
 
 const CASES = [
@@ -64,6 +66,7 @@ const lines = [
 try {
   await waitForHealth();
   for (const [index, c] of CASES.entries()) {
+    if (index > 0) await new Promise((r) => setTimeout(r, PAUSE_MS));
     const res = await fetch(`${BASE}/shopping/chat`, {
       method: "POST",
       headers: { "content-type": "application/json" },
